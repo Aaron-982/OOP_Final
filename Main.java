@@ -37,7 +37,15 @@ public class Main extends JFrame {
     }
 
     private void openSimulation(String mode) {
-        new SimulationWindow(mode).setVisible(true);
+        Simulation sim;
+        switch (mode) {
+            case "Gravity":
+                sim = new GravityPanel();
+                break;
+            default:
+                sim = SimulationWindow.placeholder(mode);
+        }
+        new SimulationWindow(mode, sim).setVisible(true);
     }
 
     public static void main(String[] args) {
