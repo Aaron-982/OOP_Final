@@ -1,0 +1,44 @@
+import javax.swing.*;
+import java.awt.*;
+
+public class Main extends JFrame {
+    private JButton btnGravity;
+    private JButton btn2D;
+    private JButton btn1D;
+    private JButton btnExit;
+
+    public Main() {
+        setTitle("Collision Simulator");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout(10, 10));
+
+        btnGravity = new JButton("Gravity");
+        btn2D = new JButton("2D Collisions");
+        btn1D = new JButton("1D Square Collisions");
+        btnExit = new JButton("Exit");
+
+        JPanel buttonPanel = new JPanel(new GridLayout(4, 1, 10, 10));
+        buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 40, 20, 40));
+        buttonPanel.add(btnGravity);
+        buttonPanel.add(btn2D);
+        buttonPanel.add(btn1D);
+        buttonPanel.add(btnExit);
+        add(buttonPanel, BorderLayout.CENTER);
+
+        btnGravity.addActionListener(e -> openSimulation("Gravity"));
+        btn2D.addActionListener(e -> openSimulation("2D Collisions"));
+        btn1D.addActionListener(e -> openSimulation("1D Square Collisions"));
+        btnExit.addActionListener(e -> System.exit(0));
+
+        setSize(350, 330);
+        setLocationRelativeTo(null);
+    }
+
+    private void openSimulation(String mode) {
+        new SimulationWindow(mode).setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new Main().setVisible(true));
+    }
+}
