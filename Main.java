@@ -12,22 +12,24 @@ public class Main extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
 
-        btnGravity = new JButton("Gravity");
-        btn2D = new JButton("2D Collisions");
         btn1D = new JButton("1D Square Collisions");
+        btn2D = new JButton("2D Collisions");
+        btnGravity = new JButton("Gravity");
         btnExit = new JButton("Exit");
 
         JPanel buttonPanel = new JPanel(new GridLayout(4, 1, 10, 10));
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 40, 20, 40));
-        buttonPanel.add(btnGravity);
-        buttonPanel.add(btn2D);
         buttonPanel.add(btn1D);
+        buttonPanel.add(btn2D);
+        buttonPanel.add(btnGravity);
+
         buttonPanel.add(btnExit);
         add(buttonPanel, BorderLayout.CENTER);
 
-        btnGravity.addActionListener(e -> openSimulation("Gravity"));
-        btn2D.addActionListener(e -> openSimulation("2D Collisions"));
         btn1D.addActionListener(e -> openSimulation("1D Square Collisions"));
+        btn2D.addActionListener(e -> openSimulation("2D Collisions"));
+        btnGravity.addActionListener(e -> openSimulation("Gravity"));
+
         btnExit.addActionListener(e -> System.exit(0));
 
         setSize(350, 330);
