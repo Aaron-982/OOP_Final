@@ -1,16 +1,12 @@
-import javax.swing.*;
 import java.awt.*;
 
 /**
  * 1D collision simulation: two squares slide along the floor of a box
  * and bounce elastically off each other and the left/right walls.
  */
-public class OneDCollision extends JPanel implements Simulation {
-    private static final int FRAME_MS = 16;
+public class OneDCollision extends Simulation {
     private static final int SUBSTEPS = 20;   
     private static final int MARGIN = 40;     
-
-    private final Timer timer;
 
     private Square squareA;   // left square
     private Square squareB;   // right square
@@ -18,13 +14,6 @@ public class OneDCollision extends JPanel implements Simulation {
 
     public OneDCollision(){
         setBackground(Color.WHITE);
-        timer = new Timer(FRAME_MS, e -> {
-            double dt = FRAME_MS / 1000.0;
-            for (int i = 0; i < SUBSTEPS; i++){
-                step(dt / SUBSTEPS);
-            }
-            repaint();
-        });
         reset();
     }
 
@@ -39,7 +28,14 @@ public class OneDCollision extends JPanel implements Simulation {
         return getHeight() - MARGIN;
     }
 
-    private void step(double dt){//updates the squares position, velocity, etc
+    @Override
+    protected void step(double dt){
+        for (int i = 0; i < SUBSTEPS; i++){
+            substep(dt / SUBSTEPS);
+        }
+    }
+
+    private void substep(double dt){//updates the squares position, velocity, etc
         if (getWidth() == 0) return;
 
         squareA.move(dt);
@@ -95,25 +91,11 @@ public class OneDCollision extends JPanel implements Simulation {
     }
 
     @Override
-    public void start(){
-        timer.start();
-    }
-    @Override
-    public void stop(){
-        timer.stop();
-    }
-
-    @Override
     public void reset(){
-        timer.stop();
+        stop();
         squareA = new Square(150, 0, 200, 1, 50, new Color(80, 160, 255));
         squareB = new Square(500, 0, -120, 3, 80, new Color(255, 140, 60));
         collisions = 0;
         repaint();
-    }
-
-    @Override
-    public JComponent getView(){
-        return this;
     }
 }
