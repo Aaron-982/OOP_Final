@@ -42,6 +42,9 @@ public class Main extends JFrame {
             case "Gravity":
                 sim = new GravityPanel();
                 break;
+            case "1D Square Collisions":
+                sim = new OneDCollision();
+                break;
             default:
                 sim = SimulationWindow.placeholder(mode);
         }
