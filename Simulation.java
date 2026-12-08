@@ -3,9 +3,13 @@ import javax.swing.*;
 /** Base class for anything that can be hosted inside a SimulationWindow. Owns the frame timer. */
 public abstract class Simulation extends JPanel {
     protected static final int FRAME_MS = 16; // ~60 fps
+    protected static final int SUBSTEPS = 20;
 
     private final Timer timer = new Timer(FRAME_MS, e -> {
-        step(FRAME_MS / 1000.0);
+        double dt = FRAME_MS / 1000.0;
+        for (int i = 0; i < SUBSTEPS; i++){
+            step(dt / SUBSTEPS);
+        }
         repaint();
     });
 
