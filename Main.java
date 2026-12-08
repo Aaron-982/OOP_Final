@@ -46,9 +46,23 @@ public class Main extends JFrame {
                 sim = new OneDCollision();
                 break;
             default:
-                sim = SimulationWindow.placeholder(mode);
+                sim = placeholder(mode);
         }
         new SimulationWindow(mode, sim).setVisible(true);
+    }
+
+    // this is just a placeholder with what is needed for the Panel display 
+    // pls get rid once every mode has a real simulation (and drop the default case in openSimulation())
+    private static Simulation placeholder(String mode) {
+        return new Simulation() {
+            {
+                setLayout(new BorderLayout());
+                add(new JLabel(mode + " simulation goes here", SwingConstants.CENTER));
+            }
+            @Override protected void step(double dt) {}
+            @Override public void start() { System.out.println(mode + ": start"); }
+            @Override public void reset() { System.out.println(mode + ": reset"); }
+        };
     }
 
     public static void main(String[] args) {

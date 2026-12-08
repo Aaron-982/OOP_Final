@@ -35,19 +35,6 @@ public class SimulationWindow extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    // this is just a placeholder with what is needed for the Panel display 
-    // pls get rid once you're done using it (or keep it but swap it out in Main.openSimulation())
-    public static Simulation placeholder(String mode) {
-        return new Simulation() {
-            private final JLabel label =
-                new JLabel(mode + " simulation goes here", SwingConstants.CENTER);
-            public void start() { System.out.println(mode + ": start"); }
-            public void stop() {}
-            public void reset() { System.out.println(mode + ": reset"); }
-            public JComponent getView() { return label; }
-        };
-    }
-
     @Override
     public void dispose() {
         simulation.stop(); // don't leave the Timer running after the window closes

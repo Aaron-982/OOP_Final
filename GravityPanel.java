@@ -1,24 +1,16 @@
-import javax.swing.*;
 import java.awt.*;
 
-public class GravityPanel extends JPanel implements Simulation {
-    private static final int FRAME_MS = 16; // ~60 fps
-
-    private final Timer timer;
-
+public class GravityPanel extends Simulation {
     // Placeholder state: one ball falling under gravity.
     private double x, y, vy;
 
     public GravityPanel() {
         setBackground(Color.BLACK);
-        timer = new Timer(FRAME_MS, e -> {
-            step(FRAME_MS / 1000.0);
-            repaint();
-        });
         reset();
     }
 
-    private void step(double dt) {
+    @Override
+    protected void step(double dt) {
         // TODO: replace with real gravity simulation (bodies, forces, collisions).
         vy += 500 * dt;
         y += vy * dt;
@@ -37,17 +29,12 @@ public class GravityPanel extends JPanel implements Simulation {
         g2.fillOval((int) x - 10, (int) y - 10, 20, 20);
     }
 
-    @Override public void start() { timer.start(); }
-    @Override public void stop()  { timer.stop(); }
-
     @Override
     public void reset() {
-        timer.stop();
+        stop();
         x = 400;
         y = 50;
         vy = 0;
         repaint();
     }
-
-    @Override public JComponent getView() { return this; }
 }

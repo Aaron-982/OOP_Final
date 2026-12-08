@@ -1,11 +1,22 @@
-import javax.swing.JComponent;
+import javax.swing.*;
 
-/** Anything that can be hosted inside a SimulationWindow. */
-public interface Simulation {
-    void start();
-    void stop();
-    void reset();
+/** Base class for anything that can be hosted inside a SimulationWindow. Owns the frame timer. */
+public abstract class Simulation extends JPanel {
+    protected static final int FRAME_MS = 16; // ~60 fps
+
+    private final Timer timer = new Timer(FRAME_MS, e -> {
+        step(FRAME_MS / 1000.0);
+        repaint();
+    });
+
+    /** Advance the simulation by dt seconds. */
+    protected abstract void step(double dt);
+
+    public abstract void reset();
+
+    public void start() { timer.start(); }
+    public void stop()  { timer.stop(); }
 
     /** The Swing component the window should display. */
-    JComponent getView();
+    public JComponent getView() { return this; }
 }
