@@ -6,7 +6,6 @@ import java.util.List;
 public class GravityPanel extends Simulation {
     private static final double PIXELS_PER_METER = 50;
     private static final double RESTITUTION = 0.6;
-    private static final double FRICTION = 0.4;
 
     private static final String[] PLANETS = {"Earth", "Moon", "Mars"};
     private static final double[] GRAVITY = {9.81, 1.62, 3.71}; // m/s^2, same order as PLANETS
@@ -49,11 +48,11 @@ public class GravityPanel extends Simulation {
         for (Shape s : shapes) {
             s.accelerate(0, gravity, dt);
             s.move(dt);
-            s.collideWithBox(0, getWidth(), 0, getHeight(), RESTITUTION, FRICTION);
+            s.collideWithBox(0, getWidth(), 0, getHeight(), RESTITUTION);
         }
         for (int i = 0; i < shapes.size(); i++) {
             for (int j = i + 1; j < shapes.size(); j++) {
-                shapes.get(i).collideWith(shapes.get(j), RESTITUTION, FRICTION);
+                shapes.get(i).collideWith(shapes.get(j), RESTITUTION);
             }
         }
     }

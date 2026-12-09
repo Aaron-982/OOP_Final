@@ -14,7 +14,6 @@ public class Circle extends Shape {
         return radius;
     }
 
-    @Override public double momentOfInertia(){ return 0.5 * mass * radius * radius; }
     @Override public double boundingRadius() { return radius; }
 
     @Override public double left()   { return x - radius; }
@@ -26,9 +25,5 @@ public class Circle extends Shape {
     public void draw(Graphics2D g) {
         g.setColor(color);
         g.fill(new Ellipse2D.Double(x - radius, y - radius, 2 * radius, 2 * radius));
-        // A spoke makes the rotation visible
-        g.setColor(Color.BLACK);
-        g.drawLine((int) x, (int) y,
-                   (int) (x + radius * Math.cos(angle)), (int) (y + radius * Math.sin(angle)));
     }
 }

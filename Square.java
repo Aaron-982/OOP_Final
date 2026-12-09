@@ -1,6 +1,6 @@
 import java.awt.*;
 
-/** Axis-aligned square; it slides but does not rotate. (x, y) is its centre. */
+/** Axis-aligned square; it slides. (x, y) is its centre. */
 public class Square extends Shape {
     private final double size;
 
@@ -13,7 +13,6 @@ public class Square extends Shape {
         return size;
     }
 
-    @Override public double momentOfInertia(){ return mass * size * size / 6; }
     @Override public double boundingRadius() { return size * Math.sqrt(2) / 2; }
     @Override public double left()           { return x - size / 2; }
     @Override public double right()          { return x + size / 2; }
