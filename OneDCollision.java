@@ -117,20 +117,20 @@ public class OneDCollision extends Simulation {
             double v1 = squareA.getVx(),   v2 = squareB.getVx();
             squareA.setVx(((m1 - m2) * v1 + 2 * m2 * v2) / (m1 + m2));
             squareB.setVx(((m2 - m1) * v2 + 2 * m1 * v1) / (m1 + m2));
-            squareA.setX(squareB.left() - squareA.getSize());
+            squareA.setRight(squareB.left());
             collisions++;
         }
 
         //left wall
         if (squareA.left() <= leftWall() && squareA.getVx() < 0){
-            squareA.setX(leftWall());
+            squareA.setLeft(leftWall());
             squareA.setVx(-squareA.getVx());
             collisions++;
         }
 
         //right wall
         if (squareB.right() >= rightWall() && squareB.getVx() > 0){
-            squareB.setX(rightWall() - squareB.getSize());
+            squareB.setRight(rightWall());
             squareB.setVx(-squareB.getVx());
             collisions++;
         }
@@ -153,8 +153,8 @@ public class OneDCollision extends Simulation {
         g2.drawLine(right, top, right, floor);  
         g2.drawLine(left, floor, right, floor);
 
-        squareA.setFloor(floor);
-        squareB.setFloor(floor);
+        squareA.setBottom(floor);
+        squareB.setBottom(floor);
         squareA.draw(g2);
         squareB.draw(g2);
 
@@ -166,8 +166,8 @@ public class OneDCollision extends Simulation {
     public void reset(){
         stop();
         readInputs();
-        squareA = new Square(150, 0, velA, massA, 50, new Color(80, 160, 255));
-        squareB = new Square(500, 0, velB, massB, 50, new Color(255, 140, 60));
+        squareA = new Square(150, 0, velA, 0, massA, 50, new Color(80, 160, 255));
+        squareB = new Square(500, 0, velB, 0, massB, 50, new Color(255, 140, 60));
         collisions = 0;
         repaint();
     }
