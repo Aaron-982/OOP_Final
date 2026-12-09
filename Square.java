@@ -13,7 +13,6 @@ public class Square extends Shape {
         return size;
     }
 
-    @Override public double boundingRadius() { return size * Math.sqrt(2) / 2; }
     @Override public double left()           { return x - size / 2; }
     @Override public double right()          { return x + size / 2; }
     @Override public double top()            { return y - size / 2; }

@@ -10,7 +10,7 @@ public class GravityPanel extends Simulation {
     private static final String[] PLANETS = {"Earth", "Moon", "Mars"};
     private static final double[] GRAVITY = {9.81, 1.62, 3.71}; // m/s^2, same order as PLANETS
 
-    private final List<Shape> shapes = new ArrayList<>();
+    private final List<Circle> shapes = new ArrayList<>();
     private final JComboBox<String> planetBox = new JComboBox<>(PLANETS);
     private final JPanel view = new JPanel(new BorderLayout());
     private double gravity = GRAVITY[0] * PIXELS_PER_METER; // px/s^2
@@ -45,7 +45,7 @@ public class GravityPanel extends Simulation {
     @Override
     protected void step(double dt) {
         if (getWidth() == 0) return;
-        for (Shape s : shapes) {
+        for (Circle s : shapes) {
             s.accelerate(0, gravity, dt);
             s.move(dt);
             s.collideWithBox(0, getWidth(), 0, getHeight(), RESTITUTION);
@@ -62,7 +62,7 @@ public class GravityPanel extends Simulation {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        for (Shape s : shapes) {
+        for (Circle s : shapes) {
             s.draw(g2);
         }
     }

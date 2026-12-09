@@ -14,12 +14,39 @@ public class Circle extends Shape {
         return radius;
     }
 
-    @Override public double boundingRadius() { return radius; }
-
     @Override public double left()   { return x - radius; }
     @Override public double right()  { return x + radius; }
     @Override public double top()    { return y - radius; }
     @Override public double bottom() { return y + radius; }
+
+    /**
+     * Collide with another circle: push apart in proportion to inverse mass, then bounce along
+     * the line between the centres. Returns true if they were touching.
+     */
+    public boolean collideWith(Circle o, double restitution) {
+        double dx = o.x - x, dy = o.y - y;
+        double dist = Math.hypot(dx, dy);
+        double depth = radius + o.radius - dist;
+        if (depth <= 0 || dist == 0) return false;
+
+        double nx = dx / dist, ny = dy / dist;   // from this toward o
+        double ima = 1 / mass, imb = 1 / o.mass;
+
+        x -= nx * depth * ima / (ima + imb);
+        y -= ny * depth * ima / (ima + imb);
+        o.x += nx * depth * imb / (ima + imb);
+        o.y += ny * depth * imb / (ima + imb);
+
+        double vn = (o.vx - vx) * nx + (o.vy - vy) * ny;   // < 0 means approaching
+        if (vn >= 0) return true;
+        double e = -vn < REST_SPEED ? 0 : restitution;
+        double j = -(1 + e) * vn / (ima + imb);
+        vx -= j * nx * ima;
+        vy -= j * ny * ima;
+        o.vx += j * nx * imb;
+        o.vy += j * ny * imb;
+        return true;
+    }
 
     @Override
     public void draw(Graphics2D g) {

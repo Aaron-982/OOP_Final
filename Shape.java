@@ -4,12 +4,12 @@ import java.awt.*;
  * Base class for a body in a simulation. Position (x, y) is the centre.
  * Screen coordinates: y grows downward.
  *
- * Subclasses supply only their own geometry (bounds, drawing); collision response is
- * written once here.
+ * Subclasses supply only their own geometry (bounds, drawing); box-wall collision response is
+ * written once here. Shape-vs-shape collision is shape-specific (see Circle.collideWith).
  */
 public abstract class Shape {
     /** Impacts slower than this (px/s) don't bounce, so resting shapes settle instead of jittering. */
-    private static final double REST_SPEED = 30;
+    protected static final double REST_SPEED = 30;
 
     protected double x, y;
     protected double vx, vy;
@@ -33,9 +33,6 @@ public abstract class Shape {
     public abstract void draw(Graphics2D g);
 
     // ---- Shape-specific geometry: each subclass supplies its own ----
-
-    /** Radius of the smallest circle centred on (x, y) that contains the shape. */
-    public abstract double boundingRadius();
 
     /** Axis-aligned bounds. Screen coordinates: y grows downward. */
     public abstract double left();
@@ -70,37 +67,6 @@ public abstract class Shape {
     /** Reverse a velocity component; slow impacts lose all their bounce so shapes can come to rest. */
     private static double bounce(double v, double restitution){
         return -v * (Math.abs(v) < REST_SPEED ? 0 : restitution);
-    }
-
-    /**
-     * Collide with another shape, treating both as circles of their bounding radius. Exact for
-     * circles, approximate for squares. Returns true if they were touching.
-     */
-    public boolean collideWith(Shape o, double restitution){
-        double dx = o.x - x, dy = o.y - y;
-        double dist = Math.hypot(dx, dy);
-        double depth = boundingRadius() + o.boundingRadius() - dist;
-        if (depth <= 0 || dist == 0) return false;
-
-        double nx = dx / dist, ny = dy / dist;   // from this toward o
-        double ima = 1 / mass, imb = 1 / o.mass;
-
-        // Push apart in proportion to inverse mass
-        x -= nx * depth * ima / (ima + imb);
-        y -= ny * depth * ima / (ima + imb);
-        o.x += nx * depth * imb / (ima + imb);
-        o.y += ny * depth * imb / (ima + imb);
-
-        // Bounce along the line between the centres
-        double vn = (o.vx - vx) * nx + (o.vy - vy) * ny;   // < 0 means approaching
-        if (vn >= 0) return true;
-        double e = -vn < REST_SPEED ? 0 : restitution;
-        double j = -(1 + e) * vn / (ima + imb);
-        vx -= j * nx * ima;
-        vy -= j * ny * ima;
-        o.vx += j * nx * imb;
-        o.vy += j * ny * imb;
-        return true;
     }
 
     public double getX(){
