@@ -1,7 +1,5 @@
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Circle extends Shape {
     private final double radius;
@@ -19,18 +17,10 @@ public class Circle extends Shape {
     @Override public double momentOfInertia(){ return 0.5 * mass * radius * radius; }
     @Override public double boundingRadius() { return radius; }
 
-    @Override
-    public double[] project(double dx, double dy) {
-        double c = x * dx + y * dy;
-        return new double[]{c - radius, c + radius};
-    }
-
-    @Override
-    public List<double[]> candidatePoints(double dx, double dy) {
-        List<double[]> pts = new ArrayList<>();
-        pts.add(new double[]{x + dx * radius, y + dy * radius});   // the one point facing that way
-        return pts;
-    }
+    @Override public double left()   { return x - radius; }
+    @Override public double right()  { return x + radius; }
+    @Override public double top()    { return y - radius; }
+    @Override public double bottom() { return y + radius; }
 
     @Override
     public void draw(Graphics2D g) {

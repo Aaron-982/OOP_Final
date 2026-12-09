@@ -73,11 +73,9 @@ public class GravityPanel extends Simulation {
         stop();
         planetBox.setEnabled(true);
         shapes.clear();
-        shapes.add(new Circle(200, 80, 60, 0, 1, 30, new Color(80, 160, 255)));
-        shapes.add(new Square(400, 80, -40, 0, 1, 60, new Color(255, 140, 60)));
-        shapes.add(new Triangle(600, 80, 30, 0, 1, 70, 60, new Color(120, 220, 120)));
-        shapes.get(1).setAngle(0.4);   // start tilted so they land on a corner and tumble
-        shapes.get(2).setAngle(0.3);
+        shapes.add(new Circle(200, 80, 60, 0, 1, 25, new Color(80, 160, 255)));
+        shapes.add(new Circle(400, 80, -40, 0, 2, 35, new Color(255, 140, 60)));
+        shapes.add(new Circle(600, 80, 30, 0, 3, 45, new Color(120, 220, 120)));
         repaint();
     }
 }

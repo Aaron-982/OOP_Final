@@ -1,19 +1,15 @@
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Base class for a rigid body in a simulation. Position (x, y) is the centre of mass.
  * Screen coordinates: y grows downward, positive angle turns clockwise.
  *
- * Subclasses supply only their own geometry (area, inertia, support points, drawing);
- * collision detection and response are written once here against that geometry.
+ * Subclasses supply only their own geometry (bounds, inertia, drawing); collision response is
+ * written once here.
  */
 public abstract class Shape {
     /** Impacts slower than this (px/s) don't bounce, so resting shapes settle instead of jittering. */
     private static final double REST_SPEED = 30;
-    /** Contact points within this many px of the deepest one are all treated as touching. */
-    private static final double CONTACT_SLOP = 1.0;
 
     protected double x, y;
     protected double vx, vy;
@@ -46,18 +42,11 @@ public abstract class Shape {
     /** Radius of the smallest circle centred on (x, y) that contains the shape. */
     public abstract double boundingRadius();
 
-    /** {min, max} of the shape's extent along the unit direction (dx, dy). */
-    public abstract double[] project(double dx, double dy);
-
-    /** World-space points of the shape that can touch something in unit direction (dx, dy). */
-    public abstract List<double[]> candidatePoints(double dx, double dy);
-
-    // ---- Bounds follow from the (rotated) geometry ----
-
-    public double left()   { return project(1, 0)[0]; }
-    public double right()  { return project(1, 0)[1]; }
-    public double top()    { return project(0, 1)[0]; }
-    public double bottom() { return project(0, 1)[1]; }
+    /** Axis-aligned bounds. Screen coordinates: y grows downward. */
+    public abstract double left();
+    public abstract double right();
+    public abstract double top();
+    public abstract double bottom();
 
     public void setLeft(double l)   { x += l - left(); }
     public void setRight(double r)  { x += r - right(); }
@@ -76,35 +65,24 @@ public abstract class Shape {
     private double invInertia() { return 1 / momentOfInertia(); }
 
     /**
-     * Bounce off the inside of a rectangular box. A wall is a plane with outward normal n
-     * (pointing out of the box); points of the shape past it are in contact.
-     * restitution: 1 = perfectly elastic. friction: Coulomb coefficient, makes shapes spin and roll.
+     * Bounce off the inside of a rectangular box. Each wall is hit at the point of the shape
+     * that reaches furthest toward it. restitution: 1 = perfectly elastic. friction: Coulomb
+     * coefficient, which is what makes a shape spin and roll.
      */
     public void collideWithBox(double minX, double maxX, double minY, double maxY,
                                double restitution, double friction){
-        collideWithWall( 0,  1,  maxY, restitution, friction); // floor
-        collideWithWall(-1,  0, -minX, restitution, friction); // left
-        collideWithWall( 1,  0,  maxX, restitution, friction); // right
-        collideWithWall( 0, -1, -minY, restitution, friction); // ceiling
+        wall( 0,  1, bottom() - maxY, x, bottom(), restitution, friction);  // floor
+        wall(-1,  0, minX - left(),   left(), y,   restitution, friction);  // left
+        wall( 1,  0, right() - maxX,  right(), y,  restitution, friction);  // right
+        wall( 0, -1, minY - top(),    x, top(),    restitution, friction);  // ceiling
     }
 
-    private void collideWithWall(double nx, double ny, double d, double e, double mu){
-        List<double[]> points = candidatePoints(nx, ny);
-        double maxDepth = 0;
-        for (double[] p : points){
-            maxDepth = Math.max(maxDepth, p[0] * nx + p[1] * ny - d);
-        }
-        if (maxDepth <= 0) return;
-
-        List<double[]> touching = new ArrayList<>();
-        for (double[] p : points){
-            if (p[0] * nx + p[1] * ny - d > maxDepth - CONTACT_SLOP) touching.add(p);
-        }
-        x -= nx * maxDepth;   // push back inside (contact points shift with the centre)
-        y -= ny * maxDepth;
-        for (double[] p : touching){
-            impulse(this, null, p[0], p[1], nx, ny, e, mu);
-        }
+    /** Wall with normal (nx, ny) pointing out of the box; depth > 0 means we are past it. */
+    private void wall(double nx, double ny, double depth, double px, double py, double e, double mu){
+        if (depth <= 0) return;
+        x -= nx * depth;   // push back inside
+        y -= ny * depth;
+        impulse(this, null, px - nx * depth, py - ny * depth, nx, ny, e, mu);
     }
 
     /**
