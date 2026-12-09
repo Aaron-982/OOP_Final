@@ -1,35 +1,29 @@
 import java.awt.*;
 
-public class Square extends Shape {
+public class Square extends Polygon {
     private final double size;
 
-    public Square(double x, double floorY, double vx, double mass, double size, Color color) {
-        super(x, floorY, vx, 0, mass, color);
+    /** (x, y) is the centre of the square. */
+    public Square(double x, double y, double vx, double vy, double mass, double size, Color color) {
+        super(x, y, vx, vy, mass, color, corners(size));
         this.size = size;
+    }
+
+    private static double[][] corners(double s) {
+        double h = s / 2;
+        return new double[][]{{-h, -h}, {h, -h}, {h, h}, {-h, h}};
     }
 
     public double getSize(){
         return size;
     }
 
-    public double left(){
-        return x;
-    }
-
-    public double right(){
-        return x + size;
-    }
-
-    public void setFloor(double floorY){
-        this.y = floorY;
-    }
+    @Override public double momentOfInertia(){ return mass * size * size / 6; }
 
     @Override
     public void draw(Graphics2D g) {
-        g.setColor(color);
-        g.fillRect((int) x, (int) (y - size), (int) size, (int) size);
-
+        super.draw(g);
         g.setColor(Color.BLACK);
-        g.drawString("m = " + mass, (int) x, (int) (y - size - 8));
+        g.drawString("m = " + mass, (int) left(), (int) (top() - 8));
     }
 }
