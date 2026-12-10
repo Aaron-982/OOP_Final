@@ -2,15 +2,17 @@ import java.awt.*;
 
 /** Axis-aligned square; it slides. (x, y) is its centre. */
 public class Square extends Shape {
-    private final double size;
+    private double size;
 
     public Square(double x, double y, double vx, double vy, double mass, double size, Color color) {
         super(x, y, vx, vy, mass, color);
         this.size = size;
     }
 
-    public double getSize(){
-        return size;
+    @Override public double getSize() { return size; }
+
+    @Override public void setSize(double size) {
+        this.size = size;
     }
 
     @Override public double left()           { return x - size / 2; }

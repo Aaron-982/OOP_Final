@@ -14,6 +14,7 @@ public abstract class Shape {
     protected double x, y;
     protected double vx, vy;
     protected double mass;
+    protected double restitution = 0.6;
     protected Color color;
 
     public Shape(double x, double y, double vx, double vy, double mass, Color color){
@@ -40,6 +41,11 @@ public abstract class Shape {
     public abstract double top();
     public abstract double bottom();
 
+    /** Overall size in px: diameter for a circle, side length for a square. */
+    // size is derived from radius in circle
+    public abstract double getSize();
+    public abstract void setSize(double size); 
+
     public void setLeft(double l)   { x += l - left(); }
     public void setRight(double r)  { x += r - right(); }
     public void setTop(double t)    { y += t - top(); }
@@ -53,11 +59,8 @@ public abstract class Shape {
         vy += ay * dt;
     }
 
-    /**
-     * Bounce off the inside of a rectangular box.
-     * restitution: 1 = perfectly elastic, 0 = no bounce.
-     */
-    public void collideWithBox(double minX, double maxX, double minY, double maxY, double restitution){
+    /** Bounce off the inside of a rectangular box, losing energy according to this shape's restitution. */
+    public void collideWithBox(double minX, double maxX, double minY, double maxY){
         if (left() < minX)   { setLeft(minX);    if (vx < 0) vx = bounce(vx, restitution); }
         if (right() > maxX)  { setRight(maxX);   if (vx > 0) vx = bounce(vx, restitution); }
         if (top() < minY)    { setTop(minY);     if (vy < 0) vy = bounce(vy, restitution); }
@@ -84,8 +87,19 @@ public abstract class Shape {
     public double getMass(){
         return mass;
     }
+    public double getRestitution(){
+        return restitution;
+    }
     public Color getColor(){
         return color;
+    }
+
+    public void setMass(double mass){
+        this.mass = mass;
+    }
+    /** 1 = perfectly elastic, 0 = no bounce. */
+    public void setRestitution(double restitution){
+        this.restitution = Math.max(0, Math.min(1, restitution));
     }
 
     public void setX(double x){
