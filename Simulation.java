@@ -21,6 +21,10 @@ public abstract class Simulation extends JPanel {
 
     public void start() { timer.start(); }
     public void stop()  { timer.stop(); }
+    
+    public boolean isRunning(){
+        return timer.isRunning();
+    }
 
     /** The Swing component the window should display. */
     public JComponent getView() { return this; }

@@ -27,5 +27,6 @@ public class Square extends Shape {
 
         g.setColor(Color.BLACK);
         g.drawString("m = " + mass, (int) left(), (int) (top() - 8));
+        g.drawString("v = " + String.format("%.1f", vx), (int) left(), (int) (top() - 24));
     }
 }

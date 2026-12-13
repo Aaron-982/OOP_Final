@@ -5,6 +5,7 @@ public class SimulationWindow extends JFrame {
     private JButton btnStart;
     private JButton btnReset;
     private JButton btnClose;
+    private JButton btnPause;
     private final Simulation simulation;
 
     public SimulationWindow(String mode, Simulation simulation) {
@@ -20,16 +21,28 @@ public class SimulationWindow extends JFrame {
         btnStart = new JButton("Start");
         btnReset = new JButton("Reset");
         btnClose = new JButton("Close");
+        btnPause = new JButton("Pause");
 
         JPanel controls = new JPanel(new FlowLayout());
         controls.add(btnStart);
         controls.add(btnReset);
         controls.add(btnClose);
+        controls.add(btnPause);
         add(controls, BorderLayout.SOUTH);
 
         btnStart.addActionListener(e -> simulation.start());
         btnReset.addActionListener(e -> simulation.reset());
         btnClose.addActionListener(e -> dispose());
+        btnPause.addActionListener(e -> {
+            if (!simulation.isRunning()){
+                simulation.start();
+                btnPause.setText("Pause");
+            }
+            else{
+                simulation.stop();
+                btnPause.setText("Resume");
+            }
+        });
 
         setSize(800, 500);
         setLocationRelativeTo(null);
