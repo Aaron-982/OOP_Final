@@ -13,7 +13,7 @@ public class Main extends JFrame {
         setLayout(new BorderLayout(10, 10));
 
         btn1D = new JButton("1D Square Collisions");
-        btn2D = new JButton("2D Circular Collisions");
+        btn2D = new JButton("2D Collisions");
         btnGravity = new JButton("Gravity");
         btnExit = new JButton("Exit");
 
@@ -27,7 +27,7 @@ public class Main extends JFrame {
         add(buttonPanel, BorderLayout.CENTER);
 
         btn1D.addActionListener(e -> openSimulation("1D Square Collisions"));
-        btn2D.addActionListener(e -> openSimulation("2D Circular Collisions"));
+        btn2D.addActionListener(e -> openSimulation("2D Collisions"));
         btnGravity.addActionListener(e -> openSimulation("Gravity"));
 
         btnExit.addActionListener(e -> System.exit(0));
@@ -44,9 +44,6 @@ public class Main extends JFrame {
                 break;
             case "1D Square Collisions":
                 sim = new OneDCollision();
-                break;
-            case "2D Circular Collisions":
-                sim = new GravityPanel(false);
                 break;
             default:
                 sim = placeholder(mode);
