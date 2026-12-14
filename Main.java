@@ -46,7 +46,7 @@ public class Main extends JFrame {
                 sim = new OneDCollision();
                 break;
             case "2D Circular Collisions":
-                sim = new GravityPanel(false);
+                sim = new TwoDCollision();
                 break;
             default:
                 sim = placeholder(mode);
@@ -54,7 +54,7 @@ public class Main extends JFrame {
         new SimulationWindow(mode, sim).setVisible(true);
     }
 
-    // this is just a placeholder with what is needed for the Panel display 
+    // this is just a placeholder with what is needed for the Panel display
     // pls get rid once every mode has a real simulation (and drop the default case in openSimulation())
     private static Simulation placeholder(String mode) {
         return new Simulation() {
