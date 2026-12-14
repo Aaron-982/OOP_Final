@@ -31,28 +31,59 @@ public class Circle extends Shape {
      * the line between the centres. The bounce uses the lower of the two restitutions.
      * Returns true if they were touching.
      */
-    public boolean collideWith(Circle o) {
-        double dx = o.x - x, dy = o.y - y;
-        double dist = Math.hypot(dx, dy);
-        double depth = radius + o.radius - dist;
-        if (depth <= 0 || dist == 0) return false;
+    public boolean collideWith(Circle other) {
+        if (other == this) return false;
 
-        double nx = dx / dist, ny = dy / dist;   // from this toward o
-        double ima = 1 / mass, imb = 1 / o.mass;
+        double dx = other.x - x;
+        double dy = other.y - y;
+        double distance = Math.hypot(dx, dy);
+        double depth = radius + other.radius - distance;
 
-        x -= nx * depth * ima / (ima + imb);
-        y -= ny * depth * ima / (ima + imb);
-        o.x += nx * depth * imb / (ima + imb);
-        o.y += ny * depth * imb / (ima + imb);
+        if (depth <= 0) return false;
 
-        double vn = (o.vx - vx) * nx + (o.vy - vy) * ny;   // < 0 means approaching
-        if (vn >= 0) return true;
-        double e = -vn < REST_SPEED ? 0 : Math.min(restitution, o.restitution);
-        double j = -(1 + e) * vn / (ima + imb);
-        vx -= j * nx * ima;
-        vy -= j * ny * ima;
-        o.vx += j * nx * imb;
-        o.vy += j * ny * imb;
+        double nx;
+        double ny;
+
+        if (distance > 0) {
+            nx = dx / distance;
+            ny = dy / distance;
+
+        } else {
+            
+            double rx = vx - other.vx;
+            double ry = vy - other.vy;
+            double speed = Math.hypot(rx, ry);
+
+            nx = speed > 0 ? rx / speed : 1;
+            ny = speed > 0 ? ry / speed : 0;
+        }
+
+        double ima = 1 / mass;
+        double imb = 1 / other.mass;
+        double inverseMass = ima + imb;
+
+        x -= nx * depth * ima / inverseMass;
+        y -= ny * depth * ima / inverseMass;
+        other.x += nx * depth * imb / inverseMass;
+        other.y += ny * depth * imb / inverseMass;
+
+        double normalVelocity =
+            (other.vx - vx) * nx + (other.vy - vy) * ny;
+
+        if (normalVelocity >= 0) return true;
+
+        double cutoff = Math.max(rest_speed, other.rest_speed);
+        double e = -normalVelocity < cutoff
+            ? 0
+            : Math.min(restitution, other.restitution);
+
+        double impulse = -(1 + e) * normalVelocity / inverseMass;
+
+        vx -= impulse * nx * ima;
+        vy -= impulse * ny * ima;
+        other.vx += impulse * nx * imb;
+        other.vy += impulse * ny * imb;
+
         return true;
     }
 
