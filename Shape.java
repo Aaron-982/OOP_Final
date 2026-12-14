@@ -16,6 +16,7 @@ public abstract class Shape {
     protected double mass;
     protected double restitution = 0.6;
     protected Color color;
+    protected double rest_speed = REST_SPEED;
 
     public Shape(double x, double y, double vx, double vy, double mass, Color color){
         this.x = x;
@@ -68,8 +69,8 @@ public abstract class Shape {
     }
 
     /** Reverse a velocity component; slow impacts lose all their bounce so shapes can come to rest. */
-    private static double bounce(double v, double restitution){
-        return -v * (Math.abs(v) < REST_SPEED ? 0 : restitution);
+    private double bounce(double v, double restitution){
+        return -v * (Math.abs(v) < rest_speed ? 0 : restitution);
     }
 
     public double getX(){
@@ -94,6 +95,10 @@ public abstract class Shape {
         return color;
     }
 
+    public double getRestSpeed(){
+        return rest_speed;
+    }
+
     public void setMass(double mass){
         this.mass = mass;
     }
@@ -113,5 +118,17 @@ public abstract class Shape {
     }
     public void setVy(double vy){
         this.vy = vy;
+    }
+
+    public void setRestSpeed(double rest_speed){
+
+        if (!Double.isFinite(rest_speed) || rest_speed < 0){
+
+            throw new IllegalArgumentException(
+                "Resting speed most be non-negative."
+            );
+        }
+        
+        this.rest_speed = rest_speed;
     }
 }
