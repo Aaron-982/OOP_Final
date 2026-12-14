@@ -87,6 +87,12 @@ public class GravityPanel extends Simulation {
     }
 
     @Override
+    public void stop() {
+        super.stop();
+        setPickersEnabled(true);
+    }
+
+    @Override
     protected void step(double dt) {
         if (getWidth() == 0) return;
         for (Circle s : shapes) {
@@ -104,11 +110,12 @@ public class GravityPanel extends Simulation {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        Graphics2D g2 = (Graphics2D) g;
+        Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         for (Circle s : shapes) {
             s.draw(g2);
         }
+        g2.dispose();
     }
 
     @Override
