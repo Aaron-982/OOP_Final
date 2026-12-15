@@ -43,7 +43,7 @@ public class Main extends JFrame {
                 sim = new GravityPanel();
                 break;
             case "1D Square Collisions":
-                sim = new OneDCollision();
+                sim = new SquareCollision();
                 break;
             case "2D Circular Collisions":
                 sim = new TwoDCollision();

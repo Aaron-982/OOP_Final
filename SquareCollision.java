@@ -5,7 +5,7 @@ import javax.swing.*;
  * 1D collision simulation: two squares slide along the floor of a box
  * and bounce elastically off each other and the left/right walls.
  */
-public class OneDCollision extends Simulation {
+public class SquareCollision extends Simulation {
     private static final int MARGIN = 40;     
 
     private Square squareA;   // left square
@@ -27,7 +27,7 @@ public class OneDCollision extends Simulation {
     private double massB = DEFAULT_MASS_B;
     private double velB = -DEFAULT_VEL_B;
 
-    public OneDCollision(){
+    public SquareCollision(){
         setBackground(Color.WHITE);
         setLayout(new BorderLayout());
         inputPanel = buildInputPanel();
