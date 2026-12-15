@@ -1,4 +1,5 @@
 import javax.swing.*;
+import simulation.Simulation;
 import java.awt.*;
 
 public class SimulationWindow extends JFrame {

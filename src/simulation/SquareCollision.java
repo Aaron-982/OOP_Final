@@ -1,3 +1,6 @@
+package simulation;
+
+import shapes.*;
 import java.awt.*;
 import javax.swing.*;
 

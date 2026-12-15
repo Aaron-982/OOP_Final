@@ -1,4 +1,5 @@
 import javax.swing.*;
+import simulation.*;
 import java.awt.*;
 
 public class Main extends JFrame {

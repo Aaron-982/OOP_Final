@@ -1,3 +1,5 @@
+package simulation;
+
 import javax.swing.*;
 
 /** Base class for anything that can be hosted inside a SimulationWindow. Owns the frame timer. */

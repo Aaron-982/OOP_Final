@@ -1,3 +1,5 @@
+package shapes;
+
 import java.awt.*;
 
 /** Axis-aligned square; it slides. (x, y) is its centre. */
